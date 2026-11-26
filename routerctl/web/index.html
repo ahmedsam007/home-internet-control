@@ -40,7 +40,7 @@ header h1{font-size:18px;margin:0;font-weight:650;letter-spacing:-.01em}
 .conn{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;min-width:0}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);display:inline-block;flex:none}
 .dot.ok{background:var(--ok)} .dot.bad{background:var(--bad)} .dot.warn{background:var(--warn)}
-nav{display:flex;gap:4px;margin-left:auto;background:var(--panel2);padding:3px;border-radius:10px}
+nav{display:flex;gap:4px;margin-inline-start: auto;background:var(--panel2);padding:3px;border-radius:10px}
 nav button{border:0;background:none;padding:6px 12px;border-radius:8px;cursor:pointer;color:var(--muted);font-size:14px}
 nav button.on{background:var(--panel);color:var(--text);box-shadow:var(--shadow)}
 .banner{border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px}
@@ -58,7 +58,7 @@ nav button.on{background:var(--panel);color:var(--text);box-shadow:var(--shadow)
 .card h2{font-size:15px;margin:0 0 10px;font-weight:650;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .card h2 .sp{flex:1}
 .legend{display:flex;gap:14px;font-size:13px;color:var(--muted)}
-.legend i{display:inline-block;width:10px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.legend i{display:inline-block;width:10px;height:3px;border-radius:2px;vertical-align:middle;margin-inline-end:5px}
 canvas{width:100%;height:190px;display:block}
 .ifaces{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chip{font-size:12.5px;background:var(--panel2);border-radius:999px;padding:4px 10px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -103,10 +103,10 @@ dialog p.sub{margin:0 0 14px;color:var(--muted);font-size:13px}
 .days{display:flex;gap:4px;flex-wrap:wrap}
 .days label{display:flex;align-items:center;gap:3px;font-size:13px;background:var(--panel2);padding:4px 8px;border-radius:6px;cursor:pointer}
 .foot{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-.foot .left{margin-right:auto}
+.foot .left{margin-inline-end:auto}
 .err{color:var(--bad);font-size:13px;min-height:1em;margin-top:8px}
 .hint{font-size:13px;color:var(--muted)}
-.steps{font-size:14px;margin:10px 0 0;padding-left:18px}
+.steps{font-size:14px;margin:10px 0 0;padding-inline-start:18px}
 .steps li{margin:3px 0}
 textarea{width:100%;min-height:220px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px}
 .feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;font-size:14px}
@@ -133,16 +133,16 @@ textarea{width:100%;min-height:220px;font:12px/1.4 ui-monospace,Menlo,Consolas,m
 .pin{font-size:26px;font-weight:700;letter-spacing:.15em;font-variant-numeric:tabular-nums}
 .addr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;word-break:break-all}
 .switch{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
-ol.how{margin:6px 0 0;padding-left:20px;font-size:14px;color:var(--muted)} ol.how li{margin:3px 0}
+ol.how{margin:6px 0 0;padding-inline-start:20px;font-size:14px;color:var(--muted)} ol.how li{margin:3px 0}
 .usage{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
 .usage b{color:var(--text);font-variant-numeric:tabular-nums}
 @media (max-width:760px){
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tools .seg{width:100%;overflow-x:auto}
   .tile .v small{font-size:12px}
-  nav{margin-left:0;width:100%;overflow-x:auto}
+  nav{margin-inline-start:0;width:100%;overflow-x:auto}
   .dev{grid-template-columns:auto 1fr}
-  .dev .acts{grid-column:1/-1;justify-content:flex-start;padding-left:20px}
+  .dev .acts{grid-column:1/-1;justify-content:flex-start;padding-inline-start:20px}
   .tile .v{font-size:22px}
 }
 </style>
@@ -324,6 +324,471 @@ ol.how{margin:6px 0 0;padding-left:20px;font-size:14px;color:var(--muted)} ol.ho
 
 <div class="toast" id="toast"></div>
 
+<!-- language: English / Arabic -->
+<script>
+window.I18N = {
+  mount: "header",
+  css: "[dir=rtl] .tile .v{direction:ltr;text-align:right}",   // a number and its unit are separate pieces here
+  skip: ".dev .name,#featModel b,#phUrl,#phPin,#sites li > span > :first-child",
+  text: {
+    "Home Internet Control": "التحكم بإنترنت المنزل",
+    "Enter the PIN shown on the computer (Settings → Use from your phone).": "أدخل رمز PIN الظاهر على الحاسوب (الإعدادات ← الاستخدام من هاتفك).",
+    "Open": "فتح",
+    "Starting…": "جارٍ البدء…",
+    "Home": "الرئيسية",
+    "Websites": "المواقع",
+    "Check": "الفحص",
+    "Settings": "الإعدادات",
+    "Download now": "التنزيل الآن",
+    "Upload now": "الرفع الآن",
+    "Internet ping": "اختبار الاتصال بالإنترنت",
+    "Devices online": "الأجهزة المتصلة",
+    "Internet speed": "سرعة الإنترنت",
+    "Download": "التنزيل",
+    "Upload": "الرفع",
+    "10 min": "10 د",
+    "1 h": "ساعة",
+    "Download and upload speed over time": "سرعة التنزيل والرفع عبر الوقت",
+    "Devices": "الأجهزة",
+    "Search name, address…": "ابحث بالاسم أو العنوان…",
+    "Online": "متصلة",
+    "All": "الكل",
+    "Limited / blocked": "محدودة / محظورة",
+    "Loading…": "جارٍ التحميل…",
+    "Blocked websites": "المواقع المحظورة",
+    "Block website": "حظر الموقع",
+    "Do the speed limits really work?": "هل تعمل حدود السرعة فعلًا؟",
+    "Run the speed-limit test": "تشغيل اختبار حدود السرعة",
+    "What this router offers": "ما يقدّمه جهاز التوجيه هذا",
+    "Report for your helper": "تقرير لمن يساعدك",
+    "Create report": "إنشاء التقرير",
+    "Copy": "نسخ",
+    "Save as file": "حفظ كملف",
+    "If something doesn't work, create the report and send it to whoever helps you. Device addresses are shortened and the password is not included.":
+      "إذا لم يعمل شيء ما، أنشئ التقرير وأرسله لمن يساعدك. تُختصر عناوين الأجهزة ولا تُضمَّن كلمة المرور.",
+    "Press “Create report”": "اضغط «إنشاء التقرير»",
+    "Recent actions": "آخر الإجراءات",
+    "Use from your phone": "الاستخدام من هاتفك",
+    "Turn on": "تشغيل",
+    "Turn off": "إيقاف",
+    "QR code that opens this page on a phone": "رمز QR يفتح هذه الصفحة على الهاتف",
+    "PIN": "رمز PIN",
+    "Address": "العنوان",
+    "Connect the phone to the home Wi-Fi.": "اتصل بالهاتف بشبكة Wi-Fi المنزلية.",
+    "Point the phone camera at the code and open the link.": "وجّه كاميرا الهاتف نحو الرمز وافتح الرابط.",
+    "New PIN (signs out all phones)": "رمز PIN جديد (يُخرج كل الهواتف)",
+    "Keep this computer on with the program running; phones use it to reach the router. Works on the home Wi-Fi only.":
+      "أبقِ هذا الحاسوب يعمل والبرنامج مفتوحًا؛ فالهواتف تصل عبره إلى جهاز التوجيه. يعمل على شبكة Wi-Fi المنزلية فقط.",
+    "This phone": "هذا الهاتف",
+    "This phone is signed in with the PIN. Phone access and the PIN are changed on the computer.": "هذا الهاتف مسجّل الدخول برمز PIN. يُغيَّر الوصول من الهاتف ورمز PIN من الحاسوب.",
+    "Sign out this phone": "تسجيل خروج هذا الهاتف",
+    "Router login": "تسجيل الدخول إلى جهاز التوجيه",
+    "The same address, user name and password you use to open the router's page in a browser.": "العنوان واسم المستخدم وكلمة المرور نفسها التي تفتح بها صفحة جهاز التوجيه في المتصفح.",
+    "Router model": "طراز جهاز التوجيه",
+    "Find it automatically (recommended)": "اكتشافه تلقائيًا (مستحسن)",
+    "Router address": "عنوان جهاز التوجيه",
+    "User name": "اسم المستخدم",
+    "Password": "كلمة المرور",
+    "Advanced": "متقدم",
+    "How to limit download": "طريقة تحديد التنزيل",
+    "Automatic (use the test result)": "تلقائي (حسب نتيجة الاختبار)",
+    "Router download rule": "قاعدة تنزيل في جهاز التوجيه",
+    "Upload trick (low upload cap)": "حيلة الرفع (حدّ رفع منخفض)",
+    "Internet ping target": "عنوان اختبار الاتصال بالإنترنت",
+    "Save and connect": "حفظ واتصال",
+    "Speed limit": "حدّ السرعة",
+    "Light · 1 Mbit/s": "خفيف · 1 Mbit/s",
+    "Normal · 3 Mbit/s": "عادي · 3 Mbit/s",
+    "Video · 6 Mbit/s": "فيديو · 6 Mbit/s",
+    "Download (Mbit/s)": "التنزيل (Mbit/s)",
+    "Upload (Mbit/s)": "الرفع (Mbit/s)",
+    "no limit": "بلا حدّ",
+    "Remove limit": "إزالة الحدّ",
+    "Cancel": "إلغاء",
+    "Save": "حفظ",
+    "Bedtime": "وقت النوم",
+    "No internet during these hours. The device stays on the Wi-Fi.": "لا إنترنت خلال هذه الساعات، ويبقى الجهاز متصلًا بشبكة Wi-Fi.",
+    "From": "من",
+    "Until": "حتى",
+    "Days": "الأيام",
+    "Remove bedtime": "إزالة وقت النوم",
+    "Name this device": "تسمية هذا الجهاز",
+    "e.g. Sara's phone": "مثال: هاتف سارة",
+    "Forget device": "نسيان الجهاز",
+    "Program not reachable": "يتعذّر الوصول إلى البرنامج",
+    "Not set up": "غير مُعدّ",
+    "Router not reachable": "يتعذّر الوصول إلى جهاز التوجيه",
+    "Open Settings": "فتح الإعدادات",
+    "Measuring…": "جارٍ القياس…",
+    "No reply": "لا استجابة",
+    "Mon": "الإثنين", "Tue": "الثلاثاء", "Wed": "الأربعاء", "Thu": "الخميس", "Fri": "الجمعة", "Sat": "السبت", "Sun": "الأحد",
+    "every day": "كل يوم",
+    "No devices match.": "لا توجد أجهزة مطابقة.",
+    "No devices yet. They appear once the router is connected.": "لا توجد أجهزة بعد. تظهر بعد الاتصال بجهاز التوجيه.",
+    "Unknown device": "جهاز غير معروف",
+    "Cable": "كابل",
+    "Today": "اليوم",
+    "no ping reply": "لا استجابة لاختبار الاتصال",
+    "Last pings": "آخر اختبارات الاتصال",
+    "Internet paused": "الإنترنت موقوف مؤقتًا",
+    "Not on router": "غير مطبّق في جهاز التوجيه",
+    "Not on router – press Speed → Save": "غير مطبّق في جهاز التوجيه – اضغط «السرعة» ← «حفظ»",
+    "Rules made in the router's own page": "قواعد أُنشئت في صفحة جهاز التوجيه نفسها",
+    "Rename": "إعادة التسمية",
+    "Speed…": "السرعة…",
+    "Resume internet": "استئناف الإنترنت",
+    "Pause internet": "إيقاف الإنترنت مؤقتًا",
+    "Bedtime…": "وقت النوم…",
+    "Working…": "جارٍ العمل…",
+    "Saving…": "جارٍ الحفظ…",
+    "Speed limit saved on the router": "حُفظ حدّ السرعة في جهاز التوجيه",
+    "Limit removed": "أُزيل الحدّ",
+    "Leave a box empty for no limit in that direction.": "اترك الخانة فارغة لعدم وضع حدّ في ذلك الاتجاه.",
+    "Warning: the router's clock is not set, so bedtime won't start on time.": "تنبيه: ساعة جهاز التوجيه غير مضبوطة، لذا لن يبدأ وقت النوم في موعده.",
+    "Choose at least one day": "اختر يومًا واحدًا على الأقل",
+    "Bedtime saved on the router": "حُفظ وقت النوم في جهاز التوجيه",
+    "Removed": "أُزيل",
+    "Remove this device from the list? It comes back if it connects again.": "إزالة هذا الجهاز من القائمة؟ سيعود إذا اتصل مرة أخرى.",
+    "This router has no website-blocking page that this program knows.": "لا يملك جهاز التوجيه هذا صفحة لحظر المواقع يعرفها البرنامج.",
+    "Waiting for the router…": "بانتظار جهاز التوجيه…",
+    "Unblock": "إلغاء الحظر",
+    "No websites blocked.": "لا توجد مواقع محظورة.",
+    "Website blocked": "حُظر الموقع",
+    "Shown once the router is connected.": "يظهر بعد الاتصال بجهاز التوجيه.",
+    "Testing… (about 1 minute)": "جارٍ الاختبار… (نحو دقيقة)",
+    "This limits this computer's internet for about a minute and uses about 100 MB of data. Start?": "سيُحدّ إنترنت هذا الحاسوب نحو دقيقة ويستهلك قرابة 100 MB من البيانات. هل تريد البدء؟",
+    "Report copied": "نُسخ التقرير",
+    "Switching…": "جارٍ التبديل…",
+    "On (started with “start-with-phone”)": "مُفعّل (بدأ بـ «start-with-phone»)",
+    "On — phones on the home Wi-Fi can use this page": "مُفعّل — يمكن للهواتف على شبكة Wi-Fi المنزلية استخدام هذه الصفحة",
+    "Off — only this computer can use this page": "متوقف — هذا الحاسوب وحده يمكنه استخدام هذه الصفحة",
+    "Let phones on the home Wi-Fi open this page? They need the PIN shown next. Windows may ask to allow Python on the network: choose Allow.":
+      "السماح للهواتف على شبكة Wi-Fi المنزلية بفتح هذه الصفحة؟ ستحتاج إلى رمز PIN الذي سيظهر بعد ذلك. قد يطلب Windows السماح لـ Python بالوصول إلى الشبكة: اختر Allow.",
+    "Make a new PIN? Every phone has to sign in again.": "إنشاء رمز PIN جديد؟ سيتعيّن على كل هاتف تسجيل الدخول مجددًا.",
+    "New PIN made": "أُنشئ رمز PIN جديد",
+    "(saved — type to change)": "(محفوظة — اكتب لتغييرها)",
+    "router password": "كلمة مرور جهاز التوجيه",
+    "The program recognises the router when you press Save and connect.": "يتعرّف البرنامج على جهاز التوجيه عند الضغط على «حفظ واتصال».",
+    "Connecting…": "جارٍ الاتصال…",
+    "the router": "جهاز التوجيه",
+    "Router": "جهاز التوجيه",
+    "never": "أبدًا",
+    "just now": "الآن",
+    "now": "الآن",
+    "Collecting speed samples…": "جارٍ جمع عيّنات السرعة…",
+    "No data yet": "لا بيانات بعد",
+    "PIN needed": "مطلوب رمز PIN",
+    "Last 7 days": "آخر 7 أيام",
+    "Model:": "الطراز:",
+    "Counted while this program runs.": "يُحسب أثناء تشغيل البرنامج.",
+    "limited ✓": "محدود ✓", "NOT limited ✗": "غير محدود ✗", "works ✓": "يعمل ✓", "does not work ✗": "لا يعمل ✗",
+    "✓ works": "✓ يعمل", "✗ not limited": "✗ غير محدود", "via upload trick": "عبر حيلة الرفع",
+    "download": "التنزيل", "upload": "الرفع", "cable": "الكابل",
+    /* from the program */
+    "Device list": "قائمة الأجهزة",
+    "Wi-Fi or cable shown per device": "Wi-Fi أو كابل لكل جهاز",
+    "Internet speed graph": "رسم سرعة الإنترنت",
+    "Speed limit per device": "حدّ السرعة لكل جهاز",
+    "Pause internet per device": "إيقاف الإنترنت مؤقتًا لكل جهاز",
+    "Bedtime per device": "وقت النوم لكل جهاز",
+    "Website blocking": "حظر المواقع",
+    "Speed rules list": "قائمة قواعد السرعة",
+    "Speed limit form": "نموذج حدّ السرعة",
+    "Block / pause device": "حظر الجهاز / إيقافه مؤقتًا",
+    "Schedules (bedtime)": "الجداول (وقت النوم)",
+    "Wi-Fi device list": "قائمة أجهزة Wi-Fi",
+    "Address table": "جدول العناوين",
+    "Router recognised and logged in": "تم التعرّف على جهاز التوجيه وتسجيل الدخول",
+    "Device list found": "عُثر على قائمة الأجهزة",
+    "Speed limits, pause, bedtime (waiting for the report)": "حدود السرعة والإيقاف المؤقت ووقت النوم (بانتظار التقرير)",
+    "Wrong PIN.": "رمز PIN خطأ.",
+    "Enter the PIN": "أدخل رمز PIN",
+    "Phone access is off": "الوصول من الهاتف متوقف",
+    "Change phone access on the computer itself.": "غيّر الوصول من الهاتف من الحاسوب نفسه.",
+    "The router address looks wrong (example: 192.168.1.1)": "يبدو عنوان جهاز التوجيه خاطئًا (مثال: 192.168.1.1)",
+    "Unknown router model": "طراز جهاز توجيه غير معروف",
+    "Enter the router password": "أدخل كلمة مرور جهاز التوجيه",
+    "Unknown action": "إجراء غير معروف",
+    "Speed must be a number": "يجب أن تكون السرعة رقمًا",
+    "Time must look like 22:30": "يجب أن يكون الوقت بصيغة 22:30",
+    "Start and end time are the same": "وقت البداية والنهاية متماثلان",
+    "Set the router password first (Settings).": "أدخل كلمة مرور جهاز التوجيه أولًا (الإعدادات).",
+    "Remove the limit and block first.": "أزِل الحدّ والحظر أولًا.",
+    "That limit is too low; use at least 64 kbit/s down and 32 kbit/s up.": "هذا الحدّ منخفض جدًا؛ استخدم 64 kbit/s للتنزيل و32 kbit/s للرفع على الأقل.",
+    "Unknown block type": "نوع حظر غير معروف",
+    "Write a website like example.com": "اكتب موقعًا مثل example.com",
+    "No router driver could log in.": "لم يتمكّن أي برنامج تشغيل من تسجيل الدخول إلى جهاز التوجيه.",
+    "The router did not accept the user name or password.": "لم يقبل جهاز التوجيه اسم المستخدم أو كلمة المرور.",
+    "The router did not turn QoS on.": "لم يشغّل جهاز التوجيه QoS.",
+    "This router's speed limits are not supported yet.": "حدود السرعة في جهاز التوجيه هذا غير مدعومة بعد.",
+    "Measuring normal download speed…": "جارٍ قياس سرعة التنزيل العادية…",
+    "Measuring normal upload speed…": "جارٍ قياس سرعة الرفع العادية…",
+    "Measuring upload with the limit…": "جارٍ قياس الرفع مع الحدّ…",
+    "Limit set; waiting for it to take effect…": "وُضع الحدّ؛ بانتظار سريانه…",
+    "Note: the line is slow, so the result is less certain.": "ملاحظة: الخط بطيء، لذا النتيجة أقل يقينًا.",
+    "Test 2: the router ignores download limits; trying the upload trick…": "الاختبار 2: جهاز التوجيه يتجاهل حدود التنزيل؛ تجربة حيلة الرفع…",
+    "Could not measure the internet speed. Is the internet working?": "تعذّر قياس سرعة الإنترنت. هل الإنترنت يعمل؟",
+    "This computer already has a limit. Remove it first.": "يوجد حدّ على هذا الحاسوب بالفعل. أزِله أولًا.",
+    "Upload limits work. The router ignores download limits, so download is now held down with a low upload cap (this also lowers upload).":
+      "حدود الرفع تعمل. جهاز التوجيه يتجاهل حدود التنزيل، لذا يُكبح التنزيل الآن بحدّ رفع منخفض (وهذا يخفّض الرفع أيضًا).",
+    "Upload limits work; download limits do not. Please send the report.": "حدود الرفع تعمل، وحدود التنزيل لا تعمل. يُرجى إرسال التقرير.",
+    "The router did not limit this computer. Please send the report from this page.": "لم يحدّ جهاز التوجيه هذا الحاسوب. يُرجى إرسال التقرير من هذه الصفحة.",
+    "This router has early support: the program shows devices and ping, but cannot limit or block yet. Please send the report from the Check page so full support can be added.":
+      "دعم هذا الجهاز مبدئي: يعرض البرنامج الأجهزة واختبار الاتصال، لكنه لا يستطيع التحديد أو الحظر بعد. يُرجى إرسال التقرير من صفحة «الفحص» لإضافة الدعم الكامل.",
+    "QoS is switched off on the router, so speed limits do nothing. Open a device and press Save to switch it on.":
+      "QoS متوقف في جهاز التوجيه، لذا لا تفعل حدود السرعة شيئًا. افتح جهازًا واضغط «حفظ» لتشغيله.",
+    "This router's speed-limit page was not found. Please send the report from the Check page.": "لم يُعثر على صفحة حدود السرعة في جهاز التوجيه هذا. يُرجى إرسال التقرير من صفحة «الفحص».",
+    "The router's clock is not set. Bedtime blocks only work when it is (router: Setup → Time and Date).": "ساعة جهاز التوجيه غير مضبوطة. لا يعمل حظر وقت النوم إلا إذا ضُبطت (في جهاز التوجيه: Setup ← Time and Date).",
+    "This program cannot read this router's device list yet. Please send the report from the Check page.": "لا يستطيع البرنامج قراءة قائمة الأجهزة في جهاز التوجيه هذا بعد. يُرجى إرسال التقرير من صفحة «الفحص».",
+    "The router has no internet (WAN) queue. Create one under Network Tools → QoS Queue.": "لا توجد في جهاز التوجيه قائمة انتظار للإنترنت (WAN). أنشئ واحدة من Network Tools ← QoS Queue.",
+    "The router asks for a picture code (captcha) at login, which this program cannot type. Turn the captcha off in the router.": "يطلب جهاز التوجيه رمزًا مصوّرًا (captcha) عند الدخول، ولا يستطيع البرنامج كتابته. أوقف الـ captcha في جهاز التوجيه.",
+    "This router logs in with a script the program does not know yet. Please send the report from the Check page.": "يسجّل جهاز التوجيه هذا الدخول بطريقة برمجية لا يعرفها البرنامج بعد. يُرجى إرسال التقرير من صفحة «الفحص».",
+    "The router did not accept the password, or it logs in in a way this program does not know yet. Check the password; if it is right, send the report from the Check page.":
+      "لم يقبل جهاز التوجيه كلمة المرور، أو أنه يسجّل الدخول بطريقة لا يعرفها البرنامج بعد. تحقّق من كلمة المرور؛ وإن كانت صحيحة، أرسل التقرير من صفحة «الفحص».",
+    "Could not log in. Check the password. If it is right, this router model may not be supported yet: choose the model under Settings, or send the report from the Check page.":
+      "تعذّر تسجيل الدخول. تحقّق من كلمة المرور. إن كانت صحيحة، فقد لا يكون هذا الطراز مدعومًا بعد: اختر الطراز من «الإعدادات»، أو أرسل التقرير من صفحة «الفحص».",
+    "D-Link DSL (Broadcom)": "D-Link DSL (Broadcom)",
+    "Bezeq VTech NB403-IL (early support)": "Bezeq VTech NB403-IL (دعم مبدئي)",
+    "Bezeq VTech NB403-IL VDSL router": "جهاز توجيه VDSL طراز Bezeq VTech NB403-IL",
+    "DSL-G256DG, DSL-2740B, DSL-2750U and other D-Link DSL routers with the orange-and-black page": "DSL-G256DG وDSL-2740B وDSL-2750U وأجهزة D-Link DSL الأخرى ذات الصفحة البرتقالية والسوداء",
+  },
+  templates: {
+    "{m} connected": "{m} متصل",
+    "Peak {v}": "الذروة {v}",
+    "Avg {a} ms · {l}% lost · router {r}": "المتوسط {a} ms · فُقد {l}% · جهاز التوجيه {r}",
+    "{w} Wi-Fi · {c} cable · {l} limited · {b} blocked": "{w} Wi-Fi · {c} كابل · {l} محدود · {b} محظور",
+    "{w} Wi-Fi · {c} cable · {l} limited": "{w} Wi-Fi · {c} كابل · {l} محدود",
+    "{w} Wi-Fi · {c} cable · {b} blocked": "{w} Wi-Fi · {c} كابل · {b} محظور",
+    "{w} Wi-Fi · {c} cable": "{w} Wi-Fi · {c} كابل",
+    "{n} known · {l} limited · {b} blocked": "{n} معروف · {l} محدود · {b} محظور",
+    "{n} known · {l} limited": "{n} معروف · {l} محدود",
+    "{n} known · {b} blocked": "{n} معروف · {b} محظور",
+    "{n} known": "{n} معروف",
+    "Cable port {n}": "منفذ الكابل {n}",
+    "{n} online of {t} seen": "{n} متصل من أصل {t} رُصد",
+    "Limited {p} (via upload cap {u})": "محدود {p} (عبر حدّ رفع {u})",
+    "Limited {p}": "محدود {p}",
+    "Bedtime {s}–{e}, {d}": "وقت النوم {s}–{e}، {d}",
+    "Router rule: {r}": "قاعدة جهاز التوجيه: {r}",
+    "Offline, last seen {t}": "غير متصل، آخر ظهور {t}",
+    "seen {t}": "آخر ظهور {t}",
+    "{n} min ago": "قبل {n} د",
+    "{n} h ago": "قبل {n} س",
+    "{n} days ago": "قبل {n} يوم",
+    "{m} · router calls it {h}": "{m} · يسمّيه جهاز التوجيه {h}",
+    "Pause the internet for {n}? It stays on the Wi-Fi but can't reach the internet until you press Resume.": "إيقاف الإنترنت مؤقتًا عن {n}؟ يبقى متصلًا بشبكة Wi-Fi لكنه لا يصل إلى الإنترنت حتى تضغط «استئناف».",
+    "Internet paused for {n}": "أُوقف الإنترنت مؤقتًا عن {n}",
+    "Internet back on for {n}": "عاد الإنترنت إلى {n}",
+    "Failed: {e}": "فشل: {e}",
+    "{n} · no internet during these hours; it stays on the Wi-Fi.": "{n} · لا إنترنت خلال هذه الساعات، ويبقى متصلًا بشبكة Wi-Fi.",
+    "Model: {m}": "الطراز: {m}",
+    "{n} phone(s) signed in": "عدد الهواتف المسجّلة: {n}",
+    "Found: {m}": "عُثر على: {m}",
+    "For: {m}": "مخصّص لـ: {m}",
+    "Connected to {m}": "تم الاتصال بـ {m}",
+    "Too many wrong PINs. Try again in {n} minutes.": "محاولات خاطئة كثيرة لرمز PIN. حاول مجددًا بعد {n} دقائق.",
+    "Unexpected error: {e}": "خطأ غير متوقع: {e}",
+    "Unknown router model: {m}": "طراز جهاز توجيه غير معروف: {m}",
+    "Not a device address: {m}": "ليس عنوان جهاز: {m}",
+    "This router ({m}) does not support that yet.": "جهاز التوجيه هذا ({m}) لا يدعم ذلك بعد.",
+    "Cannot reach the router at {u} ({e})": "يتعذّر الوصول إلى جهاز التوجيه على {u} ({e})",
+    "The router answered HTTP {s} for {p}": "ردّ جهاز التوجيه بـ HTTP {s} على {p}",
+    "The router did not save the speed rule {n}.": "لم يحفظ جهاز التوجيه قاعدة السرعة {n}.",
+    "The router saved the rule without the speed limit (field '{f}' not accepted). Please send the report from the Check page.": "حفظ جهاز التوجيه القاعدة دون حدّ السرعة (لم يُقبل الحقل '{f}'). يُرجى إرسال التقرير من صفحة «الفحص».",
+    "The router kept the rule(s): {r}": "أبقى جهاز التوجيه على القاعدة (القواعد): {r}",
+    "The router did not save the block {n}.": "لم يحفظ جهاز التوجيه الحظر {n}.",
+    "The router kept the block(s): {r}": "أبقى جهاز التوجيه على الحظر: {r}",
+    "The router did not save the schedule {n}.": "لم يحفظ جهاز التوجيه الجدول {n}.",
+    "The router did not save the website {u}.": "لم يحفظ جهاز التوجيه الموقع {u}.",
+    "This computer ({i}) is not in the router's device list yet. Wait a minute and try again.": "هذا الحاسوب ({i}) غير موجود في قائمة أجهزة جهاز التوجيه بعد. انتظر دقيقة وحاول مجددًا.",
+    "This computer: {n}, {i} (Wi-Fi {b})": "هذا الحاسوب: {n}، {i} (Wi-Fi {b})",
+    "This computer: {n}, {i} (cable)": "هذا الحاسوب: {n}، {i} (كابل)",
+    "Normal speed: {d} Mbit/s down, {u} Mbit/s up": "السرعة العادية: {d} Mbit/s تنزيل، {u} Mbit/s رفع",
+    "Test 1: limit this computer to {d} kbit/s down and {u} kbit/s up (router method)…": "الاختبار 1: تحديد هذا الحاسوب بـ {d} kbit/s تنزيل و{u} kbit/s رفع (طريقة جهاز التوجيه)…",
+    "Measuring {w} with the limit…": "جارٍ قياس {w} مع الحدّ…",
+    "With limit: {d} Mbit/s down ({a}), {u} Mbit/s up ({b})": "مع الحدّ: {d} Mbit/s تنزيل ({a})، {u} Mbit/s رفع ({b})",
+    "Upload trick: {d} Mbit/s down ({a})": "حيلة الرفع: {d} Mbit/s تنزيل ({a})",
+    "Speed limits work in both directions on {k} devices.": "حدود السرعة تعمل في الاتجاهين على أجهزة {k}.",
+    "Stopped: {e}": "توقف: {e}",
+    "Last test on a {k} device ({t}): upload {u}, download {d}.": "آخر اختبار على جهاز {k} ({t}): الرفع {u}، التنزيل {d}.",
+  },
+  fragments: {},
+  extra: [
+    [/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/g, d => ({Mon: "الإثنين", Tue: "الثلاثاء", Wed: "الأربعاء", Thu: "الخميس", Fri: "الجمعة", Sat: "السبت", Sun: "الأحد"})[d]],
+  ],
+  blocks: {
+    "These are blocked for every device in the house (the router can't block a website for one device only).":
+      "هذه المواقع محظورة على <b>كل الأجهزة</b> في المنزل (لا يستطيع جهاز التوجيه حظر موقع لجهاز واحد فقط).",
+    "This limits this computer for about a minute, measures the speed, then removes the limit again. Run it once; the program then uses whatever works on this router. Run it on a Wi-Fi computer and a cable computer for both kinds of device. It uses about 100 MB of data.":
+      "يحدّ هذا الاختبار <b>هذا الحاسوب</b> نحو دقيقة، ويقيس السرعة، ثم يزيل الحدّ. شغّله مرة واحدة، وبعدها يستخدم البرنامج ما ينجح في جهاز التوجيه هذا. شغّله على حاسوب متصل بـ Wi-Fi وآخر متصل بكابل ليشمل نوعَي الأجهزة. يستهلك نحو 100 MB من البيانات.",
+    "To make it an app: iPhone: Share → Add to Home Screen. Android: ⋮ menu → Add to Home screen.":
+      "لجعله تطبيقًا: في iPhone: مشاركة ← <b>إضافة إلى الشاشة الرئيسية</b>. في Android: القائمة ⋮ ← <b>إضافة إلى الشاشة الرئيسية</b>.",
+    "Welcome! Enter the router password under Settings to start. Open Settings":
+      'مرحبًا! أدخل كلمة مرور جهاز التوجيه في <b>الإعدادات</b> للبدء. <button class="btn" onclick="show(\'settings\')">فتح الإعدادات</button>',
+  },
+};
+
+/* Language: English or Arabic. The page is written in English; when Arabic is chosen this block
+   lays the page out right to left and translates what it shows, including what the page builds
+   later and messages from the app, using the table above. Anything not in the table stays English. */
+(() => {
+  "use strict";
+  const KEY = "lang";
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) { /* storage blocked: follow the device */ }
+  if (saved !== "ar" && saved !== "en") saved = null;
+  const device = /^ar\b/i.test(navigator.language || "") ? "ar" : "en";
+  const lang = saved || device, ar = lang === "ar";
+  const html = document.documentElement;
+  html.lang = lang; html.dir = ar ? "rtl" : "ltr";
+  window.LANG = lang;
+
+  const T = window.I18N || {};
+  const TEXT = T.text || {};
+  const BLOCKS = {};   // whole elements whose English text maps to Arabic markup
+  const norm = s => s.replace(/\s+/g, " ").trim();
+  for (const [en, a] of Object.entries(T.blocks || {})) BLOCKS[norm(en)] = a;
+  const esc = s => s.replace(/[.*+?^$()|[\]\\]/g, "\\$&");
+  const compile = (en, a, whole) => {
+    const names = [];
+    const src = esc(en).replace(/\{(\w+)\}/g, (_, n) => { names.push(n); return "(.+?)"; });
+    return {re: new RegExp(whole ? `^${src}$` : src, whole ? "" : "g"), names, a};
+  };
+  const TPL = Object.entries(T.templates || {}).map(([en, a]) => compile(en, a, true));
+  const FRAG = Object.entries(T.fragments || {}).sort((x, y) => y[0].length - x[0].length).map(([en, a]) => compile(en, a, false));
+  const UNITS = [
+    [/(\d[\d.,]*) ?min\b/g, "$1 د"], [/(\d[\d.,]*) h\b/g, "$1 س"], [/(\d[\d.,]*) s\b/g, "$1 ث"],
+    [/(\d[\d.,]*) km\b/g, "$1 كم"], [/(\d[\d.,]*) m\b/g, "$1 م"], [/(\d[\d.,]*) ?(GB|MB|kB)\b/g, "$1 $2"],
+    ...(T.extra || []),
+  ];
+  // A value like "-88.4 dBm" would read "dBm 88.4-" in right-to-left text; isolate it as left to right.
+  const NUM = /(?:[-+≈<]\s?)?\d[\d.,]*\s?(dBm|dB|ms|Mbps|Mbit\/s|kbit\/s|MB\/s|GB|MB|kB)(?![A-Za-z])/g;
+  const IP = /\b\d{1,3}(?:\.\d{1,3}){3}\b/g;   // addresses too
+  const fill = (p, m) => {
+    let out = p.a;
+    p.names.forEach((n, i) => { out = out.split(`{${n}}`).join(words(m[i + 1])); });
+    return out;
+  };
+  function tr(s) {
+    if (!ar || s == null) return s;
+    s = String(s);
+    if (s.includes("\u2066")) return s;   // already translated
+    const out = words(s);
+    return /\d/.test(out) ? out.replace(NUM, "\u2066$&\u2069") : out;
+  }
+  const cache = new Map();
+  function words(s) {
+    const k = s.trim();
+    if (!k || !/[A-Za-z]/.test(k)) return s;
+    let out = cache.get(k);
+    if (out === undefined) {
+      out = TEXT[k];
+      if (out === undefined) {
+        const p = TPL.find(p => p.re.test(k));
+        if (p) out = fill(p, k.match(p.re));
+        else {
+          out = k;
+          for (const f of FRAG) out = out.replace(f.re, (...m) => fill(f, m));
+        }
+        for (const [re, to] of UNITS) out = out.replace(re, to);
+      }
+      if (cache.size > 3000) cache.clear();
+      cache.set(k, out);
+    }
+    if (out === k) return s;
+    const at = s.indexOf(k);
+    return s.slice(0, at) + out + s.slice(at + k.length);
+  }
+  window.tr = tr;
+
+  /* Times and dates come out in Arabic with Western digits, like the numbers around them, on a 24-hour clock. */
+  if (ar) for (const m of ["toLocaleTimeString", "toLocaleString", "toLocaleDateString"]) {
+    const f = Date.prototype[m];
+    Date.prototype[m] = function (_locales, opts) { return f.call(this, "ar-u-nu-latn-hc-h23", opts); };
+  }
+  if (ar && window.CanvasRenderingContext2D) {   // chart labels drawn on a canvas
+    const f = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (t, ...rest) { return f.call(this, words(String(t)), ...rest); };
+  }
+  if (ar) for (const m of ["alert", "confirm", "prompt"]) {
+    const f = window[m];
+    window[m] = (msg, ...rest) => f.call(window, tr(msg), ...rest);
+  }
+
+  const SKIP = "script,style,textarea,code,[translate=no]" + (T.skip ? "," + T.skip : "");   // T.skip: names people typed
+  const ATTRS = ["title", "aria-label", "placeholder", "alt"];
+  function attrs(e) {
+    for (const a of ATTRS) {
+      const v = e.getAttribute(a);
+      if (v) { const w = tr(v); if (w !== v) e.setAttribute(a, w); }
+    }
+  }
+  function text(n) {
+    const p = n.parentElement;
+    if (!p || p.closest(SKIP)) return;
+    const w = tr(n.nodeValue);
+    if (w !== n.nodeValue) n.nodeValue = w;
+  }
+  function walk(node) {
+    if (node.nodeType === 3) return text(node);
+    if (node.nodeType !== 1) return;
+    if (node.matches(SKIP)) {   // its text stays as written; tooltips and placeholders are still translated
+      if (!node.matches("script,style,[translate=no]")) attrs(node);
+      return;
+    }
+    const b = BLOCKS[norm(node.textContent)];
+    if (b !== undefined && node.children.length && !node.closest("[translate=no]")) { node.innerHTML = b; return; }
+    attrs(node);
+    for (const c of Array.from(node.childNodes)) walk(c);
+  }
+
+  function picker() {
+    const box = document.createElement("label");
+    box.className = "lang-pick";
+    box.setAttribute("translate", "no");
+    box.title = ar ? "اللغة" : "Language";
+    const sel = document.createElement("select");
+    sel.setAttribute("aria-label", ar ? "اللغة" : "Language");
+    for (const [v, name] of [["", ar ? "لغة الجهاز" : "Device language"], ["en", "English"], ["ar", "العربية"]]) {
+      const o = document.createElement("option"); o.value = v; o.textContent = name; sel.append(o);
+    }
+    sel.value = saved || "";
+    sel.addEventListener("change", () => {
+      try { if (sel.value) localStorage.setItem(KEY, sel.value); else localStorage.removeItem(KEY); } catch (e) { /* not kept */ }
+      location.reload();
+    });
+    box.append(Object.assign(document.createElement("span"), {textContent: "🌐", ariaHidden: "true"}), sel);
+    const style = document.createElement("style");
+    style.textContent = `.lang-pick{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--text2,inherit)}
+.lang-pick select{font:inherit;color:inherit;background:var(--surface,transparent);border:1px solid var(--border,#8884);border-radius:7px;padding:2px 4px;cursor:pointer}
+[dir=rtl] svg,[dir=rtl] canvas{direction:ltr}
+${T.css || ""}`;
+    document.head.append(style);
+    const spot = document.querySelector(T.mount || "header") || document.querySelector("main") || document.body;
+    if (T.prepend) {   // on its own line above the page's content
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;justify-content:flex-end;margin-bottom:8px";
+      row.append(box); spot.prepend(row);
+    } else spot.append(box);
+  }
+
+  function start() {
+    picker();
+    if (!ar) return;
+    document.title = tr(document.title);
+    walk(document.body);
+    new MutationObserver(records => {
+      for (const r of records) {
+        if (r.type === "characterData") text(r.target);
+        else if (r.type === "attributes") attrs(r.target);
+        else for (const n of r.addedNodes) walk(n);
+      }
+    }).observe(document.body, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS});
+  }
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+<!-- /language -->
 <script>
 "use strict";
 const $ = s => document.querySelector(s);
@@ -637,6 +1102,7 @@ async function loadPhone() {
     $("#phoneCard").classList.toggle("hidden", !!p.remote); $("#thisPhone").classList.toggle("hidden", !p.remote);
     if (p.remote) return;
     $("#phToggle").textContent = p.on ? "Turn off" : "Turn on"; $("#phToggle").disabled = p.forced;
+    $("#phToggle").dataset.on = p.on ? "1" : "";   // the label may be translated, so the state is kept here
     $("#phState").textContent = p.forced ? "On (started with “start-with-phone”)" : (p.on ? "On — phones on the home Wi-Fi can use this page" : "Off — only this computer can use this page");
     $("#phOn").classList.toggle("hidden", !p.on);
     if (p.on) { $("#phPin").textContent = p.pin; $("#phUrl").textContent = p.url; $("#phQr").src = "/api/qr.svg?t=" + Date.now();
@@ -647,7 +1113,7 @@ async function waitBack() {
   for (let i = 0; i < 20; i++) { await new Promise(r => setTimeout(r, 700)); try { await api("/api/auth"); return; } catch (x) {} }
 }
 $("#phToggle").addEventListener("click", async () => {
-  const on = $("#phToggle").textContent === "Turn on";
+  const on = $("#phToggle").dataset.on !== "1";
   if (on && !confirm("Let phones on the home Wi-Fi open this page? They need the PIN shown next. Windows may ask to allow Python on the network: choose Allow.")) return;
   $("#phToggle").disabled = true; $("#phState").textContent = "Switching…";
   try { const r = await api("/api/phone", {on}); if (r.restart) await waitBack(); } catch (x) { toast(x.message); }

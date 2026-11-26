@@ -56,6 +56,10 @@ Good to know:
 - The computer must be on with the program running. Away from home the page cannot be reached; that keeps it private.
 - Turning phone access on or off, and seeing the PIN, is only possible on the computer itself.
 
+## Language
+
+The pages are in English and Arabic. They follow your computer's or phone's language; to change it, use the 🌐 menu at the top of the page and pick **English**, **العربية** or **Device language**. Arabic is laid out right to left. Your choice is remembered in that browser.
+
 ## How it works (and its limits)
 
 The program does what you would do by hand in the router's page, then reads the page again to confirm the router saved it. On the D-Link:
